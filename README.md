@@ -1,90 +1,47 @@
-# React + Vite + Hono + Cloudflare Workers
+# Fiestas vecinos
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+App mobile-first para registrar las fiestas ruidosas de los vecinos: fecha, hora de inicio (exacta o aproximada), hora de término y ruidos molestos. Los registros se pueden exportar para analizarlos con otras herramientas.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+> **Estado:** en desarrollo. Por ahora el repo tiene solo la base del proyecto (plantilla de Cloudflare). Las funciones de abajo son el plan, no lo que ya existe.
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+## Qué hará
 
-<!-- dash-content-start -->
+- Registrar una fiesta con fecha, hora de inicio y hora de término.
+- Marcar la hora de inicio como aproximada.
+- Abrir un registro cuando empieza la fiesta y cerrarlo después con la hora de término.
+- Elegir el vecino (2 de partida, se pueden agregar más).
+- Marcar si hubo ruidos molestos (sí o no) y elegir etiquetas configurables, como gritos.
+- Guardar automáticamente la fecha y hora de creación de cada registro.
+- Editar o borrar registros y filtrar por vecino.
+- Exportar todo, o solo un vecino, en CSV o JSON.
+- Entrar con un código de 5 números, con teclado tipo celular. Es un solo usuario.
 
-🚀 Supercharge your web development with this powerful stack:
+Se diseña primero para celular.
 
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
+## Stack
 
-### ✨ Key Features
+- [React](https://react.dev/) + [Vite](https://vite.dev/) + TypeScript (`src/react-app`)
+- [Hono](https://hono.dev/) sobre [Cloudflare Workers](https://developers.cloudflare.com/workers/) (`src/worker`)
+- [Cloudflare D1](https://developers.cloudflare.com/d1/) para los datos
 
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
+## Desarrollo
 
 ```bash
 npm install
+npm run dev      # servidor local
+npm run lint     # revisa el código
+npm run check    # compila y prueba el deploy sin publicar
+npm run deploy   # publica en Cloudflare Workers
 ```
 
-Start the development server with:
+Este proyecto usa Wrangler (`wrangler.json`) para Cloudflare.
 
-```bash
-npm run dev
-```
+## Cómo se trabaja
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+El proyecto se construye historia por historia con las skills de [hola-ai](https://github.com/nschurmann/hola-ai) incluidas en `.claude/skills`:
 
-## Production
+- `/backlog` divide una idea en historias de usuario.
+- `/story` agrega criterios de aceptación y un plan a una historia.
+- `/pair` implementa la historia con tests, un paso a la vez.
 
-Build your project for production:
-
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
-
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+Las instrucciones para el agente están en [CLAUDE.md](CLAUDE.md).
