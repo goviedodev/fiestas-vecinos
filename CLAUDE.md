@@ -26,7 +26,7 @@ App mobile-first, de un solo usuario, para registrar las fiestas ruidosas de los
 
 ## Backlog
 
-Las historias están en el tracker, no en archivos. Orden: 1 stack publicado con D1; 2 registrar y listar una fiesta (esqueleto usable); luego login, vecinos, ruido y etiquetas, hora aproximada, iniciar y cerrar después, editar/borrar, filtrar por vecino y exportar.
+Las historias están en [BACKLOG.md](BACKLOG.md). Se toman de a una, en orden, respetando los `Requiere`. Antes de construir una, refinarla con `/story`; después construirla con `/pair`. Al terminar, marcarla con `[x]` en BACKLOG.md.
 
 ## Flujo de trabajo
 
